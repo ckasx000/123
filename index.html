@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阳山美景 - 清远阳山风景宣传</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2A9D8F', // 主色调：清新绿色
+            secondary: '#264653', // 辅助色：深青色
+            accent: '#E9C46A', // 强调色：暖黄色
+            light: '#F8F9FA', // 浅色背景
+            dark: '#212529' // 深色文本
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Noto Serif SC', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      }
+      .text-shadow-lg {
+        text-shadow: 0 4px 8px rgba(0,0,0,0.5);
+      }
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-light text-dark overflow-x-hidden">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="#" class="flex items-center space-x-2">
+        <i class="fa fa-leaf text-accent text-2xl"></i>
+        <span class="text-white font-serif font-bold text-xl md:text-2xl text-shadow">阳山美景</span>
+      </a>
+      
+      <!-- 桌面导航 -->
+      <nav class="hidden md:flex space-x-8">
+        <a href="#home" class="text-white hover:text-accent transition-colors font-medium">首页</a>
+        <a href="#attractions" class="text-white hover:text-accent transition-colors font-medium">景点</a>
+        <a href="#culture" class="text-white hover:text-accent transition-colors font-medium">文化</a>
+        <a href="#food" class="text-white hover:text-accent transition-colors font-medium">美食</a>
+        <a href="#travel" class="text-white hover:text-accent transition-colors font-medium">旅游攻略</a>
+      </nav>
+      
+      <!-- 移动端菜单按钮 -->
+      <button id="menu-toggle" class="md:hidden text-white text-2xl">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-secondary/95 backdrop-blur-md absolute w-full">
+      <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+        <a href="#home" class="text-white hover:text-accent transition-colors font-medium py-2 border-b border-white/10">首页</a>
+        <a href="#attractions" class="text-white hover:text-accent transition-colors font-medium py-2 border-b border-white/10">景点</a>
+        <a href="#culture" class="text-white hover:text-accent transition-colors font-medium py-2 border-b border-white/10">文化</a>
+        <a href="#food" class="text-white hover:text-accent transition-colors font-medium py-2 border-b border-white/10">美食</a>
+        <a href="#travel" class="text-white hover:text-accent transition-colors font-medium py-2">旅游攻略</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <div class="absolute inset-0 bg-gradient-to-b from-secondary/60 to-secondary/80 z-10"></div>
+      <img src="https://picsum.photos/id/1036/1920/1080" alt="阳山风景" class="w-full h-full object-cover animate-float">
+    </div>
+    
+    <div class="container mx-auto px-4 z-20 text-center">
+      <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-serif font-bold text-white leading-tight text-shadow-lg mb-6">
+        清远阳山<br>山水如画
+      </h1>
+      <p class="text-[clamp(1rem,3vw,1.5rem)] text-white/90 max-w-3xl mx-auto mb-8 text-shadow">
+        探索岭南秘境，感受大自然的鬼斧神工与人文历史的深厚底蕴
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#attractions" class="px-8 py-3 bg-accent text-secondary font-medium rounded-full hover:bg-accent/90 transform hover:-translate-y-1 transition-all shadow-lg">
+          探索景点
+        </a>
+        <a href="#travel" class="px-8 py-3 bg-transparent border-2 border-white text-white font-medium rounded-full hover:bg-white/10 transform hover:-translate-y-1 transition-all">
+          旅游攻略
+        </a>
+      </div>
+    </div>
+    
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+      <a href="#intro" class="text-white text-3xl opacity-80 hover:opacity-100 transition-opacity">
+        <i class="fa fa-angle-down"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 阳山简介 -->
+  <section id="intro" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-secondary mb-6">阳山简介</h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-8"></div>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          阳山县位于广东省清远市北部，南岭山脉南麓，是珠江三角洲向粤北山区的过渡地带。这里山清水秀，风光旖旎，素有"岭南山水画廊"之称。阳山历史悠久，文化底蕴深厚，是岭南文化的重要发源地之一。
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-light rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow transform hover:-translate-y-1 duration-300">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+            <i class="fa fa-map-marker text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-secondary mb-4">地理位置</h3>
+          <p class="text-gray-600">
+            阳山县地处粤北山区，北接湖南省，东邻韶关市，西连清远市连州市，南接清远市清新区。独特的地理位置造就了阳山壮丽的山水风光。
+          </p>
+        </div>
+        
+        <div class="bg-light rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow transform hover:-translate-y-1 duration-300">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+            <i class="fa fa-tree text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-secondary mb-4">自然环境</h3>
+          <p class="text-gray-600">
+            阳山森林覆盖率高达72%以上，拥有丰富的动植物资源。这里气候温和，四季分明，是天然的氧吧和避暑胜地。
+          </p>
+        </div>
+        
+        <div class="bg-light rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow transform hover:-translate-y-1 duration-300">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+            <i class="fa fa-history text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-secondary mb-4">历史文化</h3>
+          <p class="text-gray-600">
+            阳山历史悠久，早在新石器时代就有人类活动。这里是岭南文化的重要发源地之一，拥有丰富的历史遗迹和民俗文化。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主要景点 -->
+  <section id="attractions" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-secondary mb-6">阳山美景</h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-8"></div>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          阳山拥有众多令人惊叹的自然景观，从壮丽的山川到清澈的溪流，每一处风景都如诗如画，让人流连忘返。
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 景点卡片 1 -->
+        <div class="group rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://picsum.photos/id/1018/800/600" alt="广东第一峰" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-6">
+                <p class="text-white text-shadow">海拔1902米，广东省最高峰</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 bg-white">
+            <h3 class="text-xl font-bold text-secondary mb-2 group-hover:text-primary transition-colors">广东第一峰</h3>
+            <p class="text-gray-600">
+              广东第一峰旅游风景区位于阳山县北部，是北回归线上最大的一片绿洲，拥有壮丽的云海、日出和原始森林。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 景点卡片 2 -->
+        <div class="group rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://picsum.photos/id/1019/800/600" alt="连江画廊" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-6">
+                <p class="text-white text-shadow">岭南最美的山水画卷</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 bg-white">
+            <h3 class="text-xl font-bold text-secondary mb-2 group-hover:text-primary transition-colors">连江画廊</h3>
+            <p class="text-gray-600">
+              连江画廊是阳山最具代表性的景点之一，以其清澈的江水和两岸秀丽的山峰而闻名，被誉为"岭南小桂林"。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 景点卡片 3 -->
+        <div class="group rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://picsum.photos/id/1039/800/600" alt="贤令山" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-6">
+                <p class="text-white text-shadow">历史文化名山</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 bg-white">
+            <h3 class="text-xl font-bold text-secondary mb-2 group-hover:text-primary transition-colors">贤令山</h3>
+            <p class="text-gray-600">
+              贤令山原名牧民山，因唐代大文学家韩愈被贬为阳山县令时常在此吟诗而得名，山上有多处历史遗迹和摩崖石刻。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 景点卡片 4 -->
+        <div class="group rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://picsum.photos/id/1043/800/600" alt="神笔山" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-6">
+                <p class="text-white text-shadow">形似毛笔的奇山</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 bg-white">
+            <h3 class="text-xl font-bold text-secondary mb-2 group-hover:text-primary transition-colors">神笔山</h3>
+            <p class="text-gray-600">
+              神笔山因山峰形似一支倒插的毛笔而得名，山上有独特的喀斯特地貌和丰富的生态资源，是摄影爱好者的天堂。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 景点卡片 5 -->
+        <div class="group rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://picsum.photos/id/1029/800/600" alt="秤架大峡谷" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-6">
+                <p class="text-white text-shadow">广东最深的峡谷</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 bg-white">
+            <h3 class="text-xl font-bold text-secondary mb-2 group-hover:text-primary transition-colors">秤架大峡谷</h3>
+            <p class="text-gray-600">
+              秤架大峡谷是广东最深的峡谷，全长约15公里，最深处达600多米，峡谷两岸奇峰耸立，飞瀑流泉，景色壮观。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 景点卡片 6 -->
+        <div class="group rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://picsum.photos/id/1037/800/600" alt="黄龙岩" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-6">
+                <p class="text-white text-shadow">岭南第一溶洞</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 bg-white">
+            <h3 class="text-xl font-bold text-secondary mb-2 group-hover:text-primary transition-colors">黄龙岩</h3>
+            <p class="text-gray-600">
+              黄龙岩是一个大型天然溶洞，洞内石笋、石柱、石幔等钟乳石景观丰富多样，形态各异，被誉为"岭南第一溶洞"。
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <a href="#" class="inline-flex items-center px-6 py-3 bg-primary text-white font-medium rounded-full hover:bg-primary/90 transform hover:-translate-y-1 transition-all shadow-lg">
+          查看更多景点
+          <i class="fa fa-long-arrow-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 文化底蕴 -->
+  <section id="culture" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-secondary mb-6">文化底蕴</h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-8"></div>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          阳山不仅有秀美的自然风光，更有深厚的人文历史底蕴，这里是岭南文化的重要发源地之一。
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="order-2 lg:order-1">
+          <h3 class="text-2xl font-bold text-secondary mb-6">韩愈与阳山</h3>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            唐代元和十四年（公元819年），大文学家韩愈被贬为阳山县令。在任期间，他勤政爱民，兴学育才，对阳山的文化发展产生了深远影响。
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            韩愈在阳山留下了许多脍炙人口的诗文，如《送区册序》《别知赋》等，其中"阳山，天下之穷处也"一句更是让阳山名扬天下。
+          </p>
+          <div class="flex flex-wrap gap-4 mt-8">
+            <div class="bg-light px-4 py-2 rounded-lg shadow-sm">
+              <span class="text-primary font-medium">韩愈文化节</span>
+            </div>
+            <div class="bg-light px-4 py-2 rounded-lg shadow-sm">
+              <span class="text-primary font-medium">贤令山摩崖石刻</span>
+            </div>
+            <div class="bg-light px-4 py-2 rounded-lg shadow-sm">
+              <span class="text-primary font-medium">韩愈纪念馆</span>
+            </div>
+            <div class="bg-light px-4 py-2 rounded-lg shadow-sm">
+              <span class="text-primary font-medium">韩文公祠</span>
+            </div>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2">
+          <div class="relative">
+            <img src="https://picsum.photos/id/1050/800/600" alt="韩愈雕像" class="w-full h-auto rounded-xl shadow-xl">
+            <div class="absolute -bottom-6 -left-6 bg-accent text-secondary px-6 py-3 rounded-lg shadow-lg transform rotate-3">
+              <p class="font-bold">公元819年</p>
+              <p class="text-sm">韩愈被贬阳山</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
+        <div class="bg-light rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+            <i class="fa fa-music text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-secondary mb-4">民俗文化</h3>
+          <p class="text-gray-600">
+            阳山拥有丰富的民俗文化，如春节舞龙舞狮、端午赛龙舟、中秋赏月等传统活动，以及独具特色的瑶族歌舞和民间艺术。
+          </p>
+        </div>
+        
+        <div class="bg-light rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+            <i class="fa fa-cutlery text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-secondary mb-4">饮食文化</h3>
+          <p class="text-gray-600">
+            阳山饮食文化源远流长，以清淡、鲜美、养生著称，特色美食有阳山鸡、阳山豆腐、腊味等，深受游客喜爱。
+          </p>
+        </div>
+        
+        <div class="bg-light rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+            <i class="fa fa-book text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-secondary mb-4">民间传说</h3>
+          <p class="text-gray-600">
+            阳山流传着许多美丽的民间传说，如"神笔马良"的故事就源于阳山的神笔山，还有关于连江画廊的动人传说。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 阳山美食 -->
+  <section id="food" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-secondary mb-6">阳山美食</h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-8"></div>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          阳山美食以其独特的风味和健康的食材而闻名，这里的每一道菜都体现了阳山人民的智慧和热情。
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 美食卡片 1 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="h-48 overflow-hidden">
+            <img src="https://picsum.photos/id/1080/600/400" alt="阳山鸡" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-secondary mb-2">阳山鸡</h3>
+            <p class="text-gray-600 text-sm">
+              阳山鸡是广东四大名鸡之一，以其肉质鲜嫩、皮脆骨细而闻名，是阳山最具代表性的美食。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 美食卡片 2 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="h-48 overflow-hidden">
+            <img src="https://picsum.photos/id/1079/600/400" alt="阳山豆腐" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-secondary mb-2">阳山豆腐</h3>
+            <p class="text-gray-600 text-sm">
+              阳山豆腐以其质地细嫩、味道鲜美而著称，采用传统工艺制作，是当地居民餐桌上的常客。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 美食卡片 3 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="h-48 overflow-hidden">
+            <img src="https://picsum.photos/id/1081/600/400" alt="阳山腊味" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-secondary mb-2">阳山腊味</h3>
+            <p class="text-gray-600 text-sm">
+              阳山腊味选用优质猪肉，采用传统工艺腌制晾晒而成，香气浓郁，风味独特，是春节必备的美食。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 美食卡片 4 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="h-48 overflow-hidden">
+            <img src="https://picsum.photos/id/1082/600/400" alt="阳山板栗" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-secondary mb-2">阳山板栗</h3>
+            <p class="text-gray-600 text-sm">
+              阳山板栗个大肉厚，香甜可口，富含多种营养成分，是阳山的特色农产品之一。
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-16 bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+          <div class="p-8 lg:p-12 flex flex-col justify-center">
+            <h3 class="text-2xl font-bold text-secondary mb-6">特色美食推荐</h3>
+            <ul class="space-y-6">
+              <li class="flex items-start">
+                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                  <i class="fa fa-star text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-secondary">清蒸阳山鸡</h4>
+                  <p class="text-gray-600 mt-1">
+                    选用正宗阳山土鸡，以清蒸方式保留鸡肉的原汁原味，肉质鲜嫩，香气扑鼻。
+                  </p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                  <i class="fa fa-star text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-secondary">酿豆腐</h4>
+                  <p class="text-gray-600 mt-1">
+                    阳山传统名菜，将豆腐中间挖空，填入肉馅蒸制而成，口感丰富，味道鲜美。
+                  </p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                  <i class="fa fa-star text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-secondary">腊味拼盘</h4>
+                  <p class="text-gray-600 mt-1">
+                    精选阳山本地腊味，包括腊肠、腊肉等，蒸制后香气四溢，是冬季餐桌上的美味。
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="relative h-64 lg:h-auto">
+            <img src="https://picsum.photos/id/1084/800/600" alt="阳山美食" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-white lg:from-transparent to-transparent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 旅游攻略 -->
+  <section id="travel" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-secondary mb-6">旅游攻略</h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-8"></div>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          为您提供详细的阳山旅游攻略，助您轻松规划完美旅程，尽情体验阳山的美景与文化。
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2">
+          <div class="bg-light rounded-xl shadow-lg p-8">
+            <h3 class="text-2xl font-bold text-secondary mb-6">推荐路线</h3>
+            
+            <div class="space-y-8">
+              <!-- 路线 1 -->
+              <div class="border-l-4 border-primary pl-6 py-2">
+                <h4 class="text-xl font-semibold text-secondary mb-2">一日游路线</h4>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full">轻松</span>
+                  <span class="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full">适合家庭</span>
+                </div>
+                <ul class="space-y-3 text-gray-700">
+                  <li class="flex items-center">
+                    <span class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold mr-3">1</span>
+                    <span>上午：游览连江画廊，欣赏两岸秀丽风光</span>
+                  </li>
+                  <li class="flex items-center">
+                    <span class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold mr-3">2</span>
+                    <span>中午：品尝阳山特色午餐，推荐阳山鸡</span>
+                  </li>
+                  <li class="flex items-center">
+                    <span class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold mr-3">3</span>
+                    <span>下午：参观贤令山，了解韩愈文化</span>
+                  </li>
+                  <li class="flex items-center">
+                    <span class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold mr-3">4</span>
+                    <span>傍晚：返回县城，品尝当地小吃</span>
+                  </li>
+                </ul>
+              </div>
+              
+              <!-- 路线 2 -->
+              <div class="border-l-4 border-primary pl-6 py-2">
+                <h4 class="text-xl font-semibold text-secondary mb-2">三日游路线</h4>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full">深度游</span>
+                  <span class="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full">自然风光</span>
+                </div>
+                <ul class="space-y-3 text-gray-700">
+                  <li class="flex items-center">
+                    <span class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold mr-3">D1</span>
+                    <span>连江画廊 → 贤令山 → 县城住宿</span>
+                  </li>
+                  <li class="flex items-center">
+                    <span class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold mr-3">D2</span>
+                    <span>广东第一峰 → 秤架大峡谷 → 山上住宿</span>
+                  </li>
+                  <li class="flex items-center">
+                    <span class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold mr-3">D3</span>
+                    <span>神笔山 → 黄龙岩 → 返程</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="space-y-8">
+          <!-- 最佳时间 -->
+          <div class="bg-light rounded-xl shadow-lg p-8">
+            <h3 class="text-xl font-bold text-secondary mb-4">最佳旅游时间</h3>
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <i class="fa fa-calendar text-primary text-xl"></i>
+              </div>
+              <div>
+                <p class="text-gray-700 font-medium">春秋两季</p>
+                <p class="text-gray-500 text-sm">3-5月，9-11月</p>
+              </div>
+            </div>
+            <p class="text-gray-600">
+              阳山气候温和，四季分明。春秋两季气温适宜，景色优美，是最佳旅游时节。夏季可避暑，冬季可赏雪。
+            </p>
+          </div>
+          
+          <!-- 交通指南 -->
+          <div class="bg-light rounded-xl shadow-lg p-8">
+            <h3 class="text-xl font-bold text-secondary mb-4">交通指南</h3>
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                  <i class="fa fa-car text-primary"></i>
+                </div>
+                <div>
+                  <p class="text-gray-700 font-medium">自驾</p>
+                  <p class="text-gray-600 text-sm">
+                    广州出发：广清高速 → 清连高速 → 阳山出口，全程约2.5小时
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                  <i class="fa fa-bus text-primary"></i>
+                </div>
+                <div>
+                  <p class="text-gray-700 font-medium">公共交通</p>
+                  <p class="text-gray-600 text-sm">
+                    广州省汽车站有直达阳山的班车，每天多个班次，车程约3小时
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 住宿推荐 -->
+          <div class="bg-light rounded-xl shadow-lg p-8">
+            <h3 class="text-xl font-bold text-secondary mb-4">住宿推荐</h3>
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                  <i class="fa fa-hotel text-primary"></i>
+                </div>
+                <div>
+                  <p class="text-gray-700 font-medium">阳山国际大酒店</p>
+                  <p class="text-gray-600 text-sm">四星级酒店，位于县城中心，设施齐全</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                  <i class="fa fa-home text-primary"></i>
+                </div>
+                <div>
+                  <p class="text-gray-700 font-medium">民宿推荐</p>
+                  <p class="text-gray-600 text-sm">
+                    连江画廊沿线有多家特色民宿，可欣赏江景
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 游客评价 -->
+  <section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-secondary mb-6">游客评价</h2>
+        <div class="w-20 h-1 bg-primary mx-auto mb-8"></div>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          听听来自世界各地游客对阳山的真实评价，他们的故事或许会成为您到访的理由。
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 评价卡片 1 -->
+        <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="flex items-center mb-6">
+            <div class="w-14 h-14 rounded-full overflow-hidden mr-4">
+              <img src="https://picsum.photos/id/1027/100/100" alt="游客头像" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <h4 class="font-bold text-secondary">张先生</h4>
+              <p class="text-gray-500 text-sm">来自广州</p>
+            </div>
+          </div>
+          <div class="mb-4">
+            <div class="flex text-accent">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+            </div>
+          </div>
+          <p class="text-gray-700 italic">
+            "阳山的风景真的太美了！特别是连江画廊，两岸的山峰倒映在清澈的江水中，简直就是一幅活的山水画。阳山鸡也非常美味，值得一试！"
+          </p>
+        </div>
+        
+        <!-- 评价卡片 2 -->
+        <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="flex items-center mb-6">
+            <div class="w-14 h-14 rounded-full overflow-hidden mr-4">
+              <img src="https://picsum.photos/id/1062/100/100" alt="游客头像" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <h4 class="font-bold text-secondary">李女士</h4>
+              <p class="text-gray-500 text-sm">来自上海</p>
+            </div>
+          </div>
+          <div class="mb-4">
+            <div class="flex text-accent">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-o"></i>
+            </div>
+          </div>
+          <p class="text-gray-700 italic">
+            "广东第一峰的云海真的太壮观了！早上四点多起床爬山，虽然辛苦，但看到日出的那一刻觉得一切都值了。山上的空气也特别清新，是一次难忘的体验。"
+          </p>
+        </div>
+        
+        <!-- 评价卡片 3 -->
+        <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="flex items-center mb-6">
+            <div class="w-14 h-14 rounded-full overflow-hidden mr-4">
+              <img src="https://picsum.photos/id/1074/100/100" alt="游客头像" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <h4 class="font-bold text-secondary">王先生</h4>
+              <p class="text-gray-500 text-sm">来自深圳</p>
+            </div>
+          </div>
+          <div class="mb-4">
+            <div class="flex text-accent">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-o"></i>
+            </div>
+          </div>
+          <p class="text-gray-700 italic">
+            "带着家人一起来阳山度假，孩子们非常喜欢这里的自然风光。贤令山的历史文化也很有教育意义，让孩子们了解了韩愈的故事。民宿的老板也很热情，推荐！"
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅区域 -->
+  <section class="py-20 bg-primary relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <img src="https://picsum.photos/id/1048/1920/1080" alt="背景" class="w-full h-full object-cover">
+    </div>
+    <div class="container mx-auto px-4 relative z-10">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-white mb-6">订阅我们</h2>
+        <p class="text-white/90 text-lg mb-8">
+          订阅我们的电子邮件，获取最新的阳山旅游资讯和独家优惠。
+        </p>
+        <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+          <input type="email" placeholder="您的邮箱地址" class="flex-grow px-6 py-3 rounded-full focus:outline-none focus:ring-2 focus:ring-accent">
+          <button type="submit" class="px-8 py-3 bg-accent text-secondary font-medium rounded-full hover:bg-accent/90 transform hover:-translate-y-1 transition-all shadow-lg">
+            订阅
+          </button>
+        </form>
+        <p class="text-white/70 text-sm mt-4">
+          我们尊重您的隐私，绝不会向第三方分享您的信息。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-secondary text-white pt-16 pb-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center space-x-2 mb-6">
+            <i class="fa fa-leaf text-accent text-2xl"></i>
+            <span class="font-serif font-bold text-xl">阳山美景</span>
+          </div>
+          <p class="text-white/70 mb-6">
+            探索岭南秘境，感受阳山的自然之美和人文底蕴。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-instagram"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-youtube-play"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-6">快速链接</h3>
+          <ul class="space-y-3">
+            <li><a href="#home" class="text-white/70 hover:text-accent transition-colors">首页</a></li>
+            <li><a href="#attractions" class="text-white/70 hover:text-accent transition-colors">景点</a></li>
+            <li><a href="#culture" class="text-white/70 hover:text-accent transition-colors">文化</a></li>
+            <li><a href="#food" class="text-white/70 hover:text-accent transition-colors">美食</a></li>
+            <li><a href="#travel" class="text-white/70 hover:text-accent transition-colors">旅游攻略</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-6">旅游资源</h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-white/70 hover:text-accent transition-colors">酒店预订</a></li>
+            <li><a href="#" class="text-white/70 hover:text-accent transition-colors">交通指南</a></li>
+            <li><a href="#" class="text-white/70 hover:text-accent transition-colors">天气预报</a></li>
+            <li><a href="#" class="text-white/70 hover:text-accent transition-colors">门票信息</a></li>
+            <li><a href="#" class="text-white/70 hover:text-accent transition-colors">常见问题</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-6">联系我们</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="fa fa-map-marker text-accent mt-1 mr-3"></i>
+              <span class="text-white/70">广东省清远市阳山县</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-phone text-accent mt-1 mr-3"></i>
+              <span class="text-white/70">+86 763-7802345</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-envelope text-accent mt-1 mr-3"></i>
+              <span class="text-white/70">info@yangshan-tourism.com</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-clock-o text-accent mt-1 mr-3"></i>
+              <span class="text-white/70">工作时间: 周一至周五 9:00-17:00</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/10 pt-8 mt-8 text-center text-white/50 text-sm">
+        <p>© 2023 阳山旅游网 版权所有 | 粤ICP备XXXXXXXX号</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 返回顶部按钮 -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-primary/90">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('back-to-top');
+    
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 100) {
+        navbar.classList.add('bg-secondary/95', 'backdrop-blur-md', 'shadow-lg');
+        navbar.classList.remove('bg-transparent');
+        
+        backToTop.classList.remove('opacity-0', 'invisible');
+        backToTop.classList.add('opacity-100', 'visible');
+      } else {
+        navbar.classList.remove('bg-secondary/95', 'backdrop-blur-md', 'shadow-lg');
+        navbar.classList.add('bg-transparent');
+        
+        backToTop.classList.add('opacity-0', 'invisible');
+        backToTop.classList.remove('opacity-100', 'visible');
+      }
+    });
+    
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuToggle.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+      if (mobileMenu.classList.contains('hidden')) {
+        menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+      } else {
+        menuToggle.innerHTML = '<i class="fa fa-times"></i>';
+      }
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+          
+          // 关闭移动菜单
+          if (!mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+            menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+          }
+        }
+      });
+    });
+    
+    // 返回顶部
+    backToTop.addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // 图片懒加载
+    document.addEventListener("DOMContentLoaded", function() {
+      const lazyImages = document.querySelectorAll("img");
+      
+      if ("IntersectionObserver" in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const image = entry.target;
+              image.classList.add('opacity-100');
+              image.classList.remove('opacity-0');
+              imageObserver.unobserve(image);
+            }
+          });
+        });
+        
+        lazyImages.forEach(image => {
+          imageObserver.observe(image);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
